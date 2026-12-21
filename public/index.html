@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سفرة بيت | منصة الأسر المنتجة والتوصيل</title>
+  <meta name="theme-color" content="#d97706" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon-192.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">سفرة</div>
+      <div>
+        <h1>سفرة بيت</h1>
+        <p>منصة الأسر المنتجة والتوصيل السريع</p>
+      </div>
+    </div>
+    <nav class="role-tabs">
+      <button class="tab-btn active" data-role="customer">العميل</button>
+      <button class="tab-btn" data-role="merchant">الأسرة المنتجة</button>
+      <button class="tab-btn" data-role="driver">المندوب</button>
+      <button class="tab-btn" data-role="admin">الإدارة</button>
+    </nav>
+    <button id="cartToggleBtn" class="btn btn-primary">السلة (<span id="cartCount">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <section id="view-customer" class="view active">
+      <div class="hero">
+        <div>
+          <h2>أشهى الأكلات البيتية من الأسر المنتجة</h2>
+          <p>اطلب مباشرة، تابع حالة طلبك لحظة بلحظة، واستلم فاتورتك فوراً.</p>
+        </div>
+        <div class="hero-controls">
+          <input type="text" id="searchInput" placeholder="ابحث عن أسرة أو طبق..." />
+          <select id="categoryFilter">
+            <option value="all">كل التصنيفات</option>
+            <option value="شعبي">شعبي</option>
+            <option value="حلويات">حلويات</option>
+            <option value="معجنات">معجنات</option>
+            <option value="مشاوي">مشاوي</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab-btn active" data-csub="stores">تصفح الأسر والأصناف</button>
+        <button class="subtab-btn" data-csub="orders">طلباتي والتتبع</button>
+        <button class="subtab-btn" data-csub="tickets">الدعم والتذاكر</button>
+      </div>
+
+      <div id="csub-stores" class="csub active"><div id="storesGrid" class="grid"></div></div>
+      <div id="csub-orders" class="csub"><div id="customerOrdersList" class="stack"></div></div>
+      <div id="csub-tickets" class="csub">
+        <div class="card">
+          <h3>فتح تذكرة دعم جديدة</h3>
+          <form id="ticketForm" class="form-grid">
+            <input type="text" id="ticketOrderId" placeholder="رقم الطلب (اختياري)" />
+            <input type="text" id="ticketSubject" placeholder="عنوان المشكلة" required />
+            <textarea id="ticketMessage" rows="3" placeholder="اكتب تفاصيل المشكلة..." required></textarea>
+            <button type="submit" class="btn btn-primary">إرسال التذكرة</button>
+          </form>
+        </div>
+        <div id="customerTicketsList" class="stack" style="margin-top:16px;"></div>
+      </div>
+    </section>
+
+    <section id="view-merchant" class="view">
+      <div class="section-header">
+        <div><h2>لوحة تحكم الأسرة المنتجة</h2><p>أدر متجرك، أضف الأصناف، وتابع الطلبات الواردة.</p></div>
+        <div class="inline-controls">
+          <label for="merchantSelect">المتجر:</label>
+          <select id="merchantSelect"></select>
+          <button id="toggleStoreStatusBtn" class="btn btn-secondary">تغيير الحالة</button>
+          <button class="btn btn-outline" data-act="logout" data-r="merchant">تسجيل الخروج</button>
+        </div>
+      </div>
+      <div id="merchantStats" class="stats-grid"></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>إضافة صنف جديد</h3>
+          <form id="addProductForm" class="form-grid">
+            <input type="text" id="prodName" placeholder="اسم الصنف (مثال: كبسة لحم)" required />
+            <input type="number" id="prodPrice" placeholder="السعر (ريال)" min="1" required />
+            <select id="prodCategory">
+              <option value="شعبي">شعبي</option>
+              <option value="حلويات">حلويات</option>
+              <option value="معجنات">معجنات</option>
+              <option value="مشاوي">مشاوي</option>
+            </select>
+            <textarea id="prodDesc" rows="2" placeholder="وصف مختصر للصنف"></textarea>
+            <button type="submit" class="btn btn-primary">إضافة الصنف</button>
+          </form>
+          <hr class="divider" />
+          <h3>قائمة أصناف المتجر</h3>
+          <div id="merchantProductsList" class="stack"></div>
+        </div>
+        <div class="card">
+          <h3>الطلبات الواردة للمتجر</h3>
+          <div id="merchantOrdersList" class="stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-driver" class="view">
+      <div class="section-header"><div><h2>لوحة تحكم المندوب</h2><p>استلم الطلبات الجاهزة وقم بتوصيلها للعملاء.</p></div><button class="btn btn-outline" data-act="logout" data-r="driver">تسجيل الخروج</button></div>
+      <div id="driverStats" class="stats-grid"></div>
+      <div class="two-col">
+        <div class="card"><h3>طلبات جاهزة للاستلام</h3><div id="driverAvailableList" class="stack"></div></div>
+        <div class="card"><h3>طلباتي الحالية والمكتملة</h3><div id="driverMyOrdersList" class="stack"></div></div>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view">
+      <div class="section-header">
+        <div><h2>لوحة الإدارة الشاملة</h2><p>راقب المبيعات، الأسر المنتجة، جميع الطلبات، وتذاكر الدعم.</p></div>
+        <button class="btn btn-outline" data-act="logout" data-r="admin">تسجيل الخروج</button>
+      </div>
+      <div id="adminStats" class="stats-grid"></div>
+      <div class="two-col">
+        <div class="card">
+          <h3>إضافة أسرة منتجة جديدة</h3>
+          <form id="addStoreForm" class="form-grid">
+            <input type="text" id="storeName" placeholder="اسم الأسرة / المتجر" required />
+            <input type="text" id="storeOwner" placeholder="اسم صاحبة المتجر" required />
+            <select id="storeCat">
+              <option value="شعبي">شعبي</option>
+              <option value="حلويات">حلويات</option>
+              <option value="معجنات">معجنات</option>
+              <option value="مشاوي">مشاوي</option>
+            </select>
+            <input type="text" id="storeCity" placeholder="الحي / المدينة" value="الدمام" required />
+            <input type="tel" id="storePhone" placeholder="رقم جوال الأسرة (للدخول)" required />
+            <input type="text" id="storePass" placeholder="كلمة مرور الأسرة (8 خانات+)" minlength="8" required />
+            <button type="submit" class="btn btn-primary">إضافة الأسرة</button>
+          </form>
+          <hr class="divider" />
+          <h3>الأسر المسجلة</h3>
+          <div id="adminStoresList" class="stack"></div>
+        </div>
+        <div class="card"><h3>تذاكر الدعم والشكاوى</h3><div id="adminTicketsList" class="stack"></div></div>
+      </div>
+      <div class="card" style="margin-top:16px;"><h3>المناديب</h3><div id="adminDriversList" class="stack"></div></div>
+      <div class="card" style="margin-top:16px;"><h3>جميع الطلبات في المنصة</h3><div id="adminOrdersTableWrap" class="table-wrap"></div></div>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header"><h3>سلة المشتريات</h3><button id="closeCartBtn" class="icon-btn">✕</button></div>
+    <div id="cartItems" class="drawer-body stack"></div>
+    <div class="drawer-footer">
+      <div class="cart-summary"><span>الإجمالي:</span><strong id="cartTotal">0 ريال</strong></div>
+      <form id="checkoutForm" class="form-grid">
+        <input type="text" id="custName" placeholder="اسم العميل" required />
+        <input type="tel" id="custPhone" placeholder="رقم الجوال (05xxxxxxxx)" required />
+        <input type="text" id="custAddress" placeholder="العنوان التفصيلي (الحي / الشارع)" required />
+        <select id="custPayment">
+          <option value="دفع عند الاستلام">دفع عند الاستلام</option>
+          <option value="تحويل بنكي / مدى">تحويل بنكي / مدى</option>
+        </select>
+        <button type="submit" class="btn btn-primary">تأكيد وإرسال الطلب</button>
+      </form>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <div id="invoiceModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header"><h3>فاتورة الطلب</h3><button id="closeInvoiceBtn" class="icon-btn">✕</button></div>
+      <div id="invoiceBody"></div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header"><h3 id="authTitle">تسجيل الدخول</h3><button id="closeAuthBtn" class="icon-btn">✕</button></div>
+      <div id="authBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
