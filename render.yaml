@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: sufra
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: PLATFORM_FEE_PERCENT
+        value: 5
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MOYASAR_SECRET_KEY      # مفتاح مسّر السري (sk_test_... للتجربة ثم sk_live_...)
+        sync: false
+      - key: PUBLIC_URL              # رابط موقعك مثل https://sufra.onrender.com
+        sync: false
